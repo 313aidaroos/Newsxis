@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "maplibre-gl/dist/maplibre-gl.css";
+import Script from "next/script";
 import { Nav } from "@/components/Nav";
+import { IxlHydrated } from "@/components/IxlHydrated";
 import { IxisCompanies } from "@/components/IxisCompanies";
 import { SITE_DESCRIPTION, SITE_NAME, publicSiteUrl } from "@/lib/public-site";
 
@@ -39,8 +41,11 @@ export const viewport: Viewport = { themeColor: "#f4f7fb", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    // /ixl/i18n.js sets lang and dir before React hydrates (saved pick, country, browser, English).
+    <html lang="en" suppressHydrationWarning>
       <body>
+        <Script src="/ixl/i18n.js" strategy="beforeInteractive" />
+        <IxlHydrated />
         <Nav />
         <main className="nx-main">{children}</main>
         <footer className="nx-footer">
