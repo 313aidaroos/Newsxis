@@ -12,7 +12,7 @@ Stays on Anthropic: story research (`web/src/lib/ai/research.ts`, cron `/api/cro
 
 Where: `web/src/lib/ai/cixy-llm.ts`, `web/src/lib/ai/anthropic.ts`, `web/src/lib/ai/briefing.ts`, `web/src/lib/ingest/pipeline.ts`, the route `maxDuration` lines named above, `web/.env.example`, and `web/src/lib/__tests__/cixy-llm.test.ts`.
 
-Undo: revert the commit on branch `cursor/cixy-free-providers-241f` that adds `web/src/lib/ai/cixy-llm.ts`. Text calls go back to the Anthropic SDK. Leave any Cloudflare, Gemini, OpenRouter, or Groq variables in Vercel if they were set by hand; this change did not set them.
+Undo: revert commit `f04d14d` on branch `cursor/cixy-free-providers-241f`. Text calls go back to the Anthropic SDK. Leave any Cloudflare, Gemini, OpenRouter, or Groq variables in Vercel if they were set by hand; this change did not set them.
 
 ## 2026-10-17 — Paper newsroom redesign
 

@@ -6,7 +6,7 @@ Every AI model, bot or agent that changes anything in this repo appends a dated 
 - Text calls try Cloudflare Workers AI, then Gemini (`gemini-2.5-flash-lite`), then OpenRouter, then Groq, then the existing Anthropic key. Missing keys are skipped. A 429 or a billing error benches that provider for 60 seconds. A timeout does not. If every provider is benched, the call tries them anyway. Wallet, bank, card, and trading or account text stays on Anthropic.
 - Classification, moderation, support drafts, briefings, the daily report, and Ask Cixy use that chain. Research with web search stays on the Anthropic SDK. The live persona is short enough to send in full. A longer system prompt is shortened for the free models only. JSON is unfenced and validated. The text routes allow at least 60 seconds.
 - Why: the shared Anthropic account returns 400 because the credit balance is too low. Socixis PRs 189 and 190 already proved this order. No Vercel env or settings were changed.
-- Undo: revert the commit on branch `cursor/cixy-free-providers-241f` that adds `web/src/lib/ai/cixy-llm.ts`. Do not merge from this note.
+- Undo: revert commit `f04d14d` on branch `cursor/cixy-free-providers-241f`. Do not merge from this note.
 
 ## 2026-10-17 — Grok: paper newsroom redesign
 - The approved light newsroom is on the same branch as the logo kit. Header uses `/brand/mark.png` with the name under it. Palette is red `#F03050`, blue `#1E5BB8` / `#459BE2`, paper `#F4F7FB`, ink `#10182C`. The footer row is "Other Ixis companies" and names Ominixis. Recovra is omitted because it merged into Deduxis.
