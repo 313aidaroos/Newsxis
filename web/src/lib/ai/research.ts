@@ -2,6 +2,9 @@
  * Research a story with web search: what confirms it, what disagrees ("Another side"), and whether
  * sources contradict each other on facts (Disputed). Owner rule: real, sourced disagreement only;
  * never manufactured balance.
+ *
+ * Stays on Anthropic. This call uses the web_search tool, which the free text
+ * providers do not offer. Citations are read from the Anthropic message.
  */
 import { CIXY_NEWS_SYSTEM } from "./cixy-role";
 import { citationsOf, parseJson, smartText } from "./anthropic";

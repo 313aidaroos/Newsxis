@@ -3,7 +3,7 @@
  * audio is lib/tts/elevenlabs.ts. Owner: "same anchor speaks whatever language is wide in that area".
  */
 import { CIXY_ANCHOR_STYLE, CIXY_NEWS_SYSTEM } from "./cixy-role";
-import { smartText } from "./anthropic";
+import { parseJson, smartText } from "./anthropic";
 import type { Story } from "@/lib/types";
 
 export async function writeBriefing(opts: {
@@ -24,8 +24,7 @@ ${items || "(no stories: say so in one calm sentence and close)"}
 
 Return ONLY JSON: {"title": string (≤ 80 chars, e.g. "World · 14:00 UTC"), "script": string}`;
   const { text } = await smartText(CIXY_NEWS_SYSTEM, user, { maxTokens: 3000, effort: "low" });
-  const fenced = text.match(/\{[\s\S]*\}/);
-  const parsed = JSON.parse(fenced ? fenced[0] : text) as { title: string; script: string };
+  const parsed = parseJson<{ title: string; script: string }>(text);
   if (!parsed.script) throw new Error("Empty briefing script");
   return parsed;
 }

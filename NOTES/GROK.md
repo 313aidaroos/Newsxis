@@ -1,5 +1,19 @@
 # Grok notes
 
+## 2026-12-09 — Free providers before Anthropic
+
+Branch `cursor/cixy-free-providers-241f`. Do not merge from this note. No Vercel env or settings were changed. No secret is written here.
+
+Text calls now try Cloudflare Workers AI, then Gemini, then OpenRouter, then Groq, then Anthropic. A missing key skips that provider. A 429 or a billing error benches that provider for 60 seconds. A timeout does not. If every configured provider is benched, the call tries them anyway. The live Cixy prompt is short, so free models get the full persona. A system prompt longer than 4,000 characters is replaced, for free models only, with the short newsroom persona in `CIXY_NEWS_FREE_SYSTEM`. Anthropic still gets the full prompt. JSON answers have wrapping code fences removed and are parsed before use.
+
+On the chain: story classification (`web/src/lib/ai/classify.ts`, cron `/api/cron/process`), post and comment moderation, the support draft, briefings (hourly, regional, breaking, and the daily report), and Ask Cixy (`/api/timeline`). Routes that make those calls allow at least 60 seconds.
+
+Stays on Anthropic: story research (`web/src/lib/ai/research.ts`, cron `/api/cron/research`) because it uses the Anthropic web search tool. There is no vision call in this app. A user message that contains a wallet balance, a bank or card number, or a trading or account number is sent only to Anthropic, even when the feature normally uses the chain.
+
+Where: `web/src/lib/ai/cixy-llm.ts`, `web/src/lib/ai/anthropic.ts`, `web/src/lib/ai/briefing.ts`, `web/src/lib/ingest/pipeline.ts`, the route `maxDuration` lines named above, `web/.env.example`, and `web/src/lib/__tests__/cixy-llm.test.ts`.
+
+Undo: revert commit `f04d14d` on branch `cursor/cixy-free-providers-241f`. Text calls go back to the Anthropic SDK. Leave any Cloudflare, Gemini, OpenRouter, or Groq variables in Vercel if they were set by hand; this change did not set them.
+
 ## 2026-10-17 — Paper newsroom redesign
 
 Branch `cursor/transparent-png-logo-2ef4`. Do not merge from this note.
