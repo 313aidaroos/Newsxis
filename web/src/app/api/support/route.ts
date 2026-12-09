@@ -8,6 +8,8 @@ import { CIXY_NEWS_SYSTEM } from "@/lib/ai/cixy-role";
 import { currentUser, serviceConfigured, supabaseAdmin } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
+/** One support draft walks the provider chain. */
+export const maxDuration = 60;
 const KINDS = ["support", "complaint", "correction", "takedown", "ads", "partnership", "other"];
 
 export async function POST(request: Request) {

@@ -5,6 +5,8 @@ import { ageAllowsUse, insertedStatus, statusAfterModeration, type ModerationDec
 import { currentProfile, serviceConfigured, supabaseAdmin, supabaseConfigured, supabaseUser } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
+/** One moderation call walks the provider chain. */
+export const maxDuration = 60;
 
 export async function GET(request: Request) {
   if (!supabaseConfigured()) return json({ ok: true, items: [] });

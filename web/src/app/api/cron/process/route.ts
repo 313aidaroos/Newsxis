@@ -3,6 +3,7 @@ import { serviceConfigured, supabaseAdmin } from "@/lib/supabase/server";
 import { enqueueSocial, process as processMaterial } from "@/lib/ingest/pipeline";
 
 export const dynamic = "force-dynamic";
+/** Covers one full provider chain. Later items in the batch use the time left. */
 export const maxDuration = 60;
 
 export async function GET(request: Request) {

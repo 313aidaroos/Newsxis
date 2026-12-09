@@ -6,6 +6,7 @@ import { serviceConfigured, supabaseAdmin } from "@/lib/supabase/server";
 import type { Story } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
+/** One narration walks the provider chain. */
 export const maxDuration = 60;
 
 export async function GET(request: Request) {

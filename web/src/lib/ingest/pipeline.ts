@@ -8,7 +8,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { applyBreakingRules, classify, type Classified, type RawMaterial } from "@/lib/ai/classify";
 import { researchStory } from "@/lib/ai/research";
-import { aiConfigured } from "@/lib/ai/anthropic";
+import { aiConfigured, anthropicConfigured } from "@/lib/ai/anthropic";
 import { fetchSource } from "./fetchers";
 import { haversineKm, langForPlace } from "@/lib/geo";
 import { storySlug } from "@/lib/slug";
@@ -151,7 +151,7 @@ function jaccard(a: Set<string>, b: Set<string>): number {
 
 // ---------------------------------------------------------------- research
 export async function research(db: SupabaseClient, limit = 3): Promise<{ researched: number; errors: string[] }> {
-  if (!aiConfigured()) return { researched: 0, errors: ["ai_not_configured"] };
+  if (!anthropicConfigured()) return { researched: 0, errors: ["ai_not_configured"] };
   const t0 = Date.now();
   const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
   // Stories not yet researched: no 'research' thread. Prefer high severity, then multi-source.
