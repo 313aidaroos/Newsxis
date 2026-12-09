@@ -153,3 +153,7 @@ Catalog keys the Wallet still needs: `newsxis_reporter_activation`, `newsxis_rep
 What already exists and is used: Ixis `redeem()` (one charge, not auto-renew), `entitlements()` (`renews_at` when the Wallet sends it), and `walletBalance()` history for Ixis lines only. A billing page visit copies a real active entitlement’s `renews_at` onto the profile. It does not invent a date.
 
 Newsxis has no Stripe keys and no Stripe SDK.
+
+## 2026-12-09 — Bosco: free-AI env added in Vercel, PR merged
+- Added env names only (no values here): GEMINI_API_KEY, OPENROUTER_API_KEY, CLOUDFLARE_AI_API_TOKEN, CLOUDFLARE_AI_ACCOUNT_ID, on Vercel project newsxis, Production and Preview, as sensitive. The Cixy free-AI PR was then squash-merged on Awad's go (2026-12-09).
+- Undo: revert the merge commit and delete those 4 env vars from the Vercel project.
