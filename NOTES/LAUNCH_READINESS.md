@@ -1,6 +1,6 @@
 # Newsxis launch readiness
 
-Official launch: **1 January 2027**. Marketing starts **1 December 2026**. Beta is now. Facebook Page is live at `https://www.facebook.com/profile.php?id=61595105653913`. That address is the default. `NEXT_PUBLIC_FACEBOOK_PAGE_URL` overrides it.
+Official launch: **Q2 2027**. Marketing starts **1 March 2027** (default chosen 2026-12-19 to fit the Q2 launch). Beta is now. Facebook Page is live at `https://www.facebook.com/profile.php?id=61595105653913`. That address is the default. `NEXT_PUBLIC_FACEBOOK_PAGE_URL` overrides it.
 
 Branch under review: `cursor/launch-legal-seo-2a3f` (PR #2). Base is `master`, which includes PR #1. Supabase `olwnstniusyyaswxboux` has migrations 001–004 applied. This note does not merge anything and does not change Vercel or Supabase settings.
 

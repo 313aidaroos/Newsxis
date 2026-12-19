@@ -2,6 +2,10 @@
 
 Every AI model, bot or agent that changes anything in this repo appends a dated entry here (what + why).
 
+## 2026-12-19 — Claude (Claude Code): launch moved to Q2 2027
+- Changed: Moved the planned public launch date from January 1, 2027 to Q2 2027 in notes, docs and visitor copy. Changelogs and dated logs were left as history. Also moved the marketing start in the readiness note to 1 March 2027 (a default to fit Q2).
+- Why: Awad moved every IXIS company's launch to Q2 2027 on 2026-12-19. Branch claude/launch-q2-2027; not merged, merge is Awad's call.
+
 ## 2026-12-09 — Grok: free providers before Anthropic
 - Text calls try Cloudflare Workers AI, then Gemini (`gemini-2.5-flash-lite`), then OpenRouter, then Groq, then the existing Anthropic key. Missing keys are skipped. A 429 or a billing error benches that provider for 60 seconds. A timeout does not. If every provider is benched, the call tries them anyway. Wallet, bank, card, and trading or account text stays on Anthropic.
 - Classification, moderation, support drafts, briefings, the daily report, and Ask Cixy use that chain. Research with web search stays on the Anthropic SDK. The live persona is short enough to send in full. A longer system prompt is shortened for the free models only. JSON is unfenced and validated. The text routes allow at least 60 seconds.
